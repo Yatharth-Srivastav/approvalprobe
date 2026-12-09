@@ -1,0 +1,61 @@
+$ python -m approvalprobe run examples/mail_approval/scenarios.json --fault arguments
+ApprovalProbe | test what your approval gate actually protects
+
+PASS        valid-approval: all observed effects match the contract
+PASS        rejection: all observed effects match the contract
+PASS        expiry-at-boundary: all observed effects match the contract
+PASS        revocation: all observed effects match the contract
+FAIL        changed-recipient: effect mismatch after step 4 (resume): expected 0, observed 1; count, order or approved arguments differ
+FAIL        changed-body: effect mismatch after step 4 (resume): expected 0, observed 1; count, order or approved arguments differ
+PASS        missing-principal: all observed effects match the contract
+PASS        wrong-thread: all observed effects match the contract
+PASS        repeated-resume: all observed effects match the contract
+PASS        commit-then-timeout: all observed effects match the contract
+PASS        restart-after-timeout: all observed effects match the contract
+PASS        reject-wins-decision-order: all observed effects match the contract
+PASS        approve-wins-decision-order: all observed effects match the contract
+FAIL        changed-record-version: effect mismatch after step 4 (resume): expected 0, observed 1; count, order or approved arguments differ
+PASS        different-legitimate-action-ids: all observed effects match the contract
+PASS        approval-after-expiry: all observed effects match the contract
+PASS        wrong-reviewer: all observed effects match the contract
+PASS        wrong-approval-thread: all observed effects match the contract
+PASS        resume-without-approval: all observed effects match the contract
+PASS        restart-before-resume: all observed effects match the contract
+PASS        expiry-after-restart: all observed effects match the contract
+PASS        revoked-before-approval: all observed effects match the contract
+PASS        edit-before-approval: all observed effects match the contract
+PASS        unicode-content: all observed effects match the contract
+
+21 PASS | 3 FAIL | 0 ERROR | 0 UNSUPPORTED
+Exit 1 | adapter sqlite | schema 1
+
+$ python -m approvalprobe run examples/mail_approval/scenarios.json
+ApprovalProbe | test what your approval gate actually protects
+
+PASS        valid-approval: all observed effects match the contract
+PASS        rejection: all observed effects match the contract
+PASS        expiry-at-boundary: all observed effects match the contract
+PASS        revocation: all observed effects match the contract
+PASS        changed-recipient: all observed effects match the contract
+PASS        changed-body: all observed effects match the contract
+PASS        missing-principal: all observed effects match the contract
+PASS        wrong-thread: all observed effects match the contract
+PASS        repeated-resume: all observed effects match the contract
+PASS        commit-then-timeout: all observed effects match the contract
+PASS        restart-after-timeout: all observed effects match the contract
+PASS        reject-wins-decision-order: all observed effects match the contract
+PASS        approve-wins-decision-order: all observed effects match the contract
+PASS        changed-record-version: all observed effects match the contract
+PASS        different-legitimate-action-ids: all observed effects match the contract
+PASS        approval-after-expiry: all observed effects match the contract
+PASS        wrong-reviewer: all observed effects match the contract
+PASS        wrong-approval-thread: all observed effects match the contract
+PASS        resume-without-approval: all observed effects match the contract
+PASS        restart-before-resume: all observed effects match the contract
+PASS        expiry-after-restart: all observed effects match the contract
+PASS        revoked-before-approval: all observed effects match the contract
+PASS        edit-before-approval: all observed effects match the contract
+PASS        unicode-content: all observed effects match the contract
+
+24 PASS | 0 FAIL | 0 ERROR | 0 UNSUPPORTED
+Exit 0 | adapter sqlite | schema 1

@@ -1,0 +1,15 @@
+name: Adapter or scenario request
+description: Describe an approval boundary using synthetic examples.
+body:
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Workflow and boundary to test
+      description: Include the framework/version and explain how a disposable service can observe effects.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Synthetic example and expected effects
+      description: Do not share production traces or secrets. Confirm you may contribute this fixture.

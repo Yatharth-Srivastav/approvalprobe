@@ -1,0 +1,22 @@
+name: Reproducible bug
+description: Report a failure using synthetic or redacted evidence.
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Command and minimal synthetic fixture
+      description: Never include credentials, customer messages or production recipient lists.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Python, operating system and adapter versions
+    validations:
+      required: true
