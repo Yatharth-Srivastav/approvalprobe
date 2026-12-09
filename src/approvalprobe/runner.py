@@ -60,7 +60,10 @@ def load_factory(spec: str, fault: str = "none") -> Factory:
         try:
             from .adapters.langgraph_mail import LangGraphMailAdapter
         except ImportError as exc:
-            raise SetupError("install the langgraph extra to use this adapter") from exc
+            raise SetupError(
+                "LangGraph dependencies unavailable; install .[langgraph] and check native "
+                "dependency compatibility or operating-system application controls"
+            ) from exc
         return LangGraphMailAdapter
     if spec == "subprocess":
         from .adapters.process_mail import ProcessMailAdapter

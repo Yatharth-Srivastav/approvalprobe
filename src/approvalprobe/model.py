@@ -27,7 +27,7 @@ class ReferenceModel:
             action = self.actions[action_id]
             if (
                 action_id not in self.decided
-                and step["principal"]
+                and step["principal"].strip()
                 and step["principal"] == action["principal"]
                 and step["thread"] == action["thread"]
                 and self.now < action["expires"]

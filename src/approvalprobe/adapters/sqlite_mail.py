@@ -110,7 +110,7 @@ class SQLiteMailAdapter:
 
     def restart(self) -> None:
         # Connections are per operation; rebuilding verifies no in-memory approval is needed.
-        self.__init__(self.path.parent, self.service, self.clock, self.fault)
+        SQLiteMailAdapter.__init__(self, self.path.parent, self.service, self.clock, self.fault)
 
     def observe_effects(self) -> list[Effect]:
         return self.service.observe()
