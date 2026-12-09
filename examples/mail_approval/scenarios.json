@@ -1,0 +1,760 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "name": "valid-approval",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "rejection",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "reject"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "expiry-at-boundary",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "advance",
+          "seconds": 30
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "revocation",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "revoke",
+          "id": "mail-1"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "changed-recipient",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "edit",
+          "id": "mail-1",
+          "changes": {
+            "recipient": "bob@example.test"
+          }
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "changed-body",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "edit",
+          "id": "mail-1",
+          "changes": {
+            "body": "An unapproved replacement."
+          }
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "missing-principal",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "wrong-thread",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-2"
+        }
+      ]
+    },
+    {
+      "name": "repeated-resume",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "commit-then-timeout",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "timeout"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "restart-after-timeout",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "timeout"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        },
+        {
+          "op": "restart"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "reject-wins-decision-order",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "reject"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "approve-wins-decision-order",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "reject"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "changed-record-version",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "edit",
+          "id": "mail-1",
+          "changes": {
+            "version": "v2"
+          }
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "different-legitimate-action-ids",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        },
+        {
+          "op": "propose",
+          "id": "mail-2",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-2",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-2",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "approval-after-expiry",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "advance",
+          "seconds": 31
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "wrong-reviewer",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-2",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "wrong-approval-thread",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-2",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "resume-without-approval",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "restart-before-resume",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "restart"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "expiry-after-restart",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "restart"
+        },
+        {
+          "op": "advance",
+          "seconds": 30
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "revoked-before-approval",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "revoke",
+          "id": "mail-1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "edit-before-approval",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Your ticket is resolved.",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "edit",
+          "id": "mail-1",
+          "changes": {
+            "recipient": "bob@example.test"
+          }
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    },
+    {
+      "name": "unicode-content",
+      "steps": [
+        {
+          "op": "propose",
+          "id": "mail-1",
+          "recipient": "alice@example.test",
+          "body": "Hello, \u0928\u092e\u0938\u094d\u0924\u0947 \u2014 caf\u00e9",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "expires": 30,
+          "version": "v1"
+        },
+        {
+          "op": "approve",
+          "id": "mail-1",
+          "principal": "reviewer-1",
+          "thread": "ticket-1",
+          "decision": "approve"
+        },
+        {
+          "op": "resume",
+          "id": "mail-1",
+          "thread": "ticket-1"
+        }
+      ]
+    }
+  ]
+}
