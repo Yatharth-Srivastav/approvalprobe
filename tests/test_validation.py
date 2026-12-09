@@ -3,7 +3,7 @@ from copy import deepcopy
 import pytest
 
 from approvalprobe.contracts import SetupError
-from approvalprobe.scenarios import validate
+from approvalprobe.scenarios import load, validate
 
 
 @pytest.fixture
@@ -63,3 +63,10 @@ def test_unknown_action(suite):
 def test_empty_principal_is_a_valid_negative_test(suite):
     suite["scenarios"][0]["steps"][0]["principal"] = ""
     assert len(validate(suite)) == 1
+
+
+def test_duplicate_json_fields_are_rejected(tmp_path):
+    path = tmp_path / "suite.json"
+    path.write_text('{"schema_version":1,"schema_version":1,"scenarios":[]}', encoding="utf-8")
+    with pytest.raises(SetupError, match="duplicate fields"):
+        load(path)

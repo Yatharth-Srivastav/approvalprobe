@@ -90,9 +90,9 @@ def test_reports_and_cli(capsys, tmp_path):
 
 def test_xml_escapes_scenario_names(cases):
     report = run(cases[:1], load_factory("sqlite"), "digest", "sqlite")
-    report.cases[0].name = '<script>&"\x1b'
+    report.cases[0].name = '<script>&"\x1b\ufffe'
     root = fromstring(render(report, "junit"))
-    assert root.find("testcase").get("name") == '<script>&"?'
+    assert root.find("testcase").get("name") == '<script>&"??'
 
 
 def test_timeout_recorded_as_unknown(cases):

@@ -87,7 +87,16 @@ def validate(document: object) -> list[Scenario]:
 def load(path: Path) -> tuple[list[Scenario], str]:
     try:
         raw = path.read_bytes()
-        document = json.loads(raw)
+        document = json.loads(raw, object_pairs_hook=_unique_fields)
     except (OSError, ValueError) as exc:
         raise SetupError("cannot read suite as UTF-8 JSON") from exc
     return validate(document), hashlib.sha256(raw).hexdigest()
+
+
+def _unique_fields(pairs: list[tuple[str, object]]) -> dict:
+    result: dict = {}
+    for key, value in pairs:
+        if key in result:
+            raise SetupError("JSON objects must not contain duplicate fields")
+        result[key] = value
+    return result

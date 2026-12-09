@@ -65,7 +65,11 @@ class LangGraphMailAdapter(SQLiteMailAdapter):
         with tracing_context(enabled=False):
             snapshot = self.graph.get_state(config)
             if not snapshot.next:
-                return
+                if action["outcome"] == "committed":
+                    return
+                # A previously denied execution must not consume a still-valid grant.
+                self.graph.invoke(MailState(action_id=action_id, thread=thread), config)
+                snapshot = self.graph.get_state(config)
             pending_review = any(task.interrupts for task in snapshot.tasks)
             self.graph.invoke(Command(resume=True) if pending_review else None, config)
 

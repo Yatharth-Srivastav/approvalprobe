@@ -43,4 +43,4 @@ def render(report: Report, format: str) -> str:
 
 
 def _safe(value: str) -> str:
-    return re.sub(r"[\x00-\x1f\x7f-\x9f\ud800-\udfff]", "?", value)
+    return re.sub(r"[\x00-\x1f\x7f-\x9f\ud800-\udfff\ufffe\uffff]", "?", value)
